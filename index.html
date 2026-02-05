@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>One Question ❤️</title>
+
+<style>
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to right, #ff758c, #ff7eb3);
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .box {
+        text-align: center;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        position: relative;
+        max-width: 500px;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    #message {
+        font-size: 20px;
+        color: #dc3545;
+        margin-bottom: 15px;
+        height: 28px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    #yes {
+        background-color: #28a745;
+        color: white;
+    }
+
+    #no {
+        background-color: #dc3545;
+        color: white;
+        position: absolute;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="box">
+    <h1>Will you be my PARTNER for lifetime?</h1>
+    <div id="message"></div>
+    <button id="yes" onclick="yesClicked()">YES ❤️</button>
+    <button id="no" onclick="noClicked()">NO 😜</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const message = document.getElementById("message");
+    const box = document.getElementById("box");
+
+    let noCount = 0;
+    let angle = 0;
+    let circleInterval = null;
+
+    const noMessages = [
+        "Seriously??",
+        "Think again",
+        "No way",
+        "I have written something important",
+        "Pleaseeeeee click yes 🥺"
+    ];
+
+    function noClicked() {
+        if (noCount < noMessages.length) {
+            message.innerText = noMessages[noCount];
+            noCount++;
+        }
+
+        if (noCount === noMessages.length) {
+            startCircling();
+        }
+    }
+
+    function startCircling() {
+        if (circleInterval) return;
+
+        const radius = 120;
+        const boxRect = box.getBoundingClientRect();
+
+        circleInterval = setInterval(() => {
+            angle += 0.05;
+            const x = boxRect.left + boxRect.width / 2 + radius * Math.cos(angle);
+            const y = boxRect.top + boxRect.height / 2 + radius * Math.sin(angle);
+
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }, 20);
+    }
+
+    function yesClicked() {
+        document.body.innerHTML = `
+            <div style="
+                color:white;
+                font-size:22px;
+                text-align:center;
+                max-width:700px;
+                line-height:1.6;
+                padding:40px;">
+                
+                All that glitters is not gold, yes you are right.<br>
+                But I am sure about one thing, I am not a lifeless blade to hurt you anymore.<br><br>
+
+                I don't promise perfection, but I promise honesty, loyalty and a love that never gives up.<br><br>
+
+                Love you 💖💞💘
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
